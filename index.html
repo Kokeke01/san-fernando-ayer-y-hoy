@@ -1033,6 +1033,7 @@ const IMP=new Set(["aranzazu", "mitre", "ombu", "museo", "otamendi", "canal", "c
 let lang='es',cambio=false,selC=null,selB=null,selL=null,tipo='',paseo=null;
 const est=f=>{const s=f.properties.b===selB;return{color:s?'#9c2a17':'#fdf4da',weight:s?4:1.5,fillColor:COL[f.properties.b],fillOpacity:map.getZoom()>=14.5?.78:.92}};
 const capa=L_.geoJSON(GEO,{style:est,onEachFeature:(f,y)=>y.on('click',e=>{toca(e)||verBarrio(f.properties.b)})}).addTo(map);
+map.on('click',e=>{if(e.sourceTarget&&e.sourceTarget!==map)return;const x=e.latlng.lng,y=e.latlng.lat,f=GEO.features.find(f=>rings(f.geometry).some(q=>inside(x,y,q)));if(!f)return;try{toca(e)||verBarrio(f.properties.b)}catch(er){}});
 const todo=capa.getBounds();{const of=map.fitBounds.bind(map),CORE=[-34.449,-58.556];const casa=o=>{map.invalidateSize({animate:false});const z=map.getBoundsZoom(todo,false,L_.point(16,80));return map.setView(CORE,Math.min(z+1,map.getMaxZoom()),o||{animate:false})};map.fitBounds=function(b,o){if(innerWidth<=820&&b===todo)return casa(o);return of(b,o)}}
 /* calles: trazado y nombres del callejero oficial. Cada una: [nombre, anteriores, nombre antiguo en el centro, altura desde, hasta] */
 const CA=CALLES.map(([n,k,m])=>({n:n&&n[0],a:n?n[1]:[],v:n?n[2]:0,h:n?[n[3],n[4]]:[0,0],k,t:m.map(a=>{let x=a[0]-5850000,y=a[1]-3460000;const o=[[x/1e5,y/1e5]];for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/1e5,y/1e5])}const X=o.map(p=>p[0]),Y=o.map(p=>p[1]);o.bb=[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)];return o})}));
